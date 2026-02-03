@@ -1,0 +1,70 @@
+﻿@page
+@model login.Pages.HomePageModel
+@{
+    ViewData["Title"] = "HomePage";
+}
+
+<div id="logoutConfirmationModal" class="logout-confirmation-modal">
+    <div class="logout-confirmation-content">
+        <div class="logout-confirmation-header">
+            <div class="icon">⚠️</div>
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to logout?</p>
+        </div>
+        <div class="logout-confirmation-buttons">
+            <button type="button" class="btn-cancel-logout" onclick="closeLogoutConfirmation()">
+                Cancel
+            </button>
+            <form method="post" asp-page-handler="Logout" style="flex: 1; margin: 0;">
+                <button type="submit" class="btn-confirm-logout" style="width: 100%;">
+                    Yes, Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div id="logoutSuccessModal" class="logout-success-modal">
+    <div class="logout-success-content">
+        <h2>✅ Logged Out Successfully!</h2>
+        <p>Thank you, <strong>@Model.Username</strong>!</p>
+        <p>Redirecting to login page...</p>
+        <div class="logout-spinner"></div>
+    </div>
+</div>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>Welcome to Your Dashboard</h1>
+        <p class="user-welcome">Hello, <strong>@Model.Username</strong>!</p>
+    </div>
+    <div class="dashboard-content">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h4>Total Projects</h4>
+                <div class="stat-value">12</div>
+            </div>
+            <div class="stat-box">
+                <h4>Active Tasks</h4>
+                <div class="stat-value">8</div>
+            </div>
+            <div class="stat-box">
+                <h4>Completed</h4>
+                <div class="stat-value">24</div>
+            </div>
+        </div>
+        <div class="info-card">
+            <h3>🎉 Getting Started</h3>
+            <p>You have successfully logged in to your account. This is your personalized dashboard where you can manage your activities and view important information.</p>
+        </div>
+        <div class="info-card">
+            <h3>📊 Recent Activity</h3>
+            <p>No recent activity to display. Start by creating a new project or exploring the available features.</p>
+        </div>
+        <div class="info-card">
+            <h3>⚙️ Quick Actions</h3>
+            <p>You can customize this dashboard, manage your profile settings, or explore additional features available to you.</p>
+        </div>
+    </div>
+</div>
